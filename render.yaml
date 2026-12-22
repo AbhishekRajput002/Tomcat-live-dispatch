@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tomato-live
+    runtime: docker
+    plan: starter            # needs a persistent disk; free tier sleeps and would drop SSE/dispatch
+    healthCheckPath: /health
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: EVAL_ENABLED, value: "true" }
+      - { key: WEBHOOK_SECRET, value: whsec_aiopen_r2_test }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: ADMIN_EMAIL, value: admin@tomato.test }
+      - { key: ADMIN_PASSWORD, generateValue: true }
